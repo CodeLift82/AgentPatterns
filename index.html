@@ -1,0 +1,1347 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Agentic Design Patterns - Complete Study Guide</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:1400px;margin:auto;padding:30px;line-height:1.5}
+h1,h2{color:#222}
+.pattern{border:1px solid #ddd;padding:18px;margin:20px 0;border-radius:8px}
+pre{background:#f5f5f5;padding:10px;border-radius:5px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:8px}
+th{background:#f0f0f0}
+</style>
+</head>
+<body>
+<h1>Agentic Design Patterns – Complete Practitioner Guide</h1>
+<p>Derived from the uploaded PDF. This guide deconstructs the 21 core agentic patterns into practical reference material.</p>
+
+<h2>Pattern Catalog</h2>
+<table>
+<tr><th>#</th><th>Pattern</th><th>Primary Purpose</th></tr>
+<tr><td>1</td><td>Prompt Chaining</td><td>Break a complex task into sequential prompts where each step feeds the next.</td></tr><tr><td>2</td><td>Routing</td><td>Dynamically select the best workflow, tool, or agent based on intent.</td></tr><tr><td>3</td><td>Parallelization</td><td>Run independent tasks concurrently and merge results.</td></tr><tr><td>4</td><td>Reflection</td><td>Generate, critique, and improve outputs iteratively.</td></tr><tr><td>5</td><td>Tool Use</td><td>Call external APIs, databases, search engines, or calculators.</td></tr><tr><td>6</td><td>Planning</td><td>Create a task plan before execution.</td></tr><tr><td>7</td><td>Multi-Agent</td><td>Coordinate multiple specialized agents.</td></tr><tr><td>8</td><td>Memory Management</td><td>Persist and retrieve relevant context.</td></tr><tr><td>9</td><td>Learning & Adaptation</td><td>Improve behavior using feedback loops.</td></tr><tr><td>10</td><td>Model Context Protocol (MCP)</td><td>Standard interface between models, tools, and resources.</td></tr><tr><td>11</td><td>Goal Setting & Monitoring</td><td>Track objectives and progress continuously.</td></tr><tr><td>12</td><td>Exception Handling & Recovery</td><td>Detect failures and recover gracefully.</td></tr><tr><td>13</td><td>Human-in-the-Loop</td><td>Insert human approval or review.</td></tr><tr><td>14</td><td>Knowledge Retrieval (RAG)</td><td>Retrieve facts before generating answers.</td></tr><tr><td>15</td><td>Inter-Agent Communication (A2A)</td><td>Enable agents to exchange information.</td></tr><tr><td>16</td><td>Resource-Aware Optimization</td><td>Optimize latency, cost, and compute.</td></tr><tr><td>17</td><td>Reasoning Techniques</td><td>Use structured reasoning approaches.</td></tr><tr><td>18</td><td>Guardrails & Safety</td><td>Apply policy, security, and safety controls.</td></tr><tr><td>19</td><td>Evaluation & Monitoring</td><td>Measure quality and reliability continuously.</td></tr><tr><td>20</td><td>Prioritization</td><td>Rank actions and focus on highest value.</td></tr><tr><td>21</td><td>Exploration & Discovery</td><td>Search broadly before committing.</td></tr></table>
+<div class='pattern'>
+<h2>1. Prompt Chaining</h2>
+
+<h3>Executive Summary</h3>
+<p>Break a complex task into sequential prompts where each step feeds the next. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Prompt Chaining → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Complex workflows, report generation, research pipelines</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Use for multi-step reasoning; validate outputs between stages.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Prompt Chaining solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>2. Routing</h2>
+
+<h3>Executive Summary</h3>
+<p>Dynamically select the best workflow, tool, or agent based on intent. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Routing → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Intent classification, customer support, tool selection</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Separate decision-making from execution.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Routing solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>3. Parallelization</h2>
+
+<h3>Executive Summary</h3>
+<p>Run independent tasks concurrently and merge results. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Parallelization → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Research, summarization, batch analysis</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Use when subtasks have no dependencies.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Parallelization solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>4. Reflection</h2>
+
+<h3>Executive Summary</h3>
+<p>Generate, critique, and improve outputs iteratively. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Reflection → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Code review, writing assistants, QA</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Self-review improves reliability.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Reflection solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>5. Tool Use</h2>
+
+<h3>Executive Summary</h3>
+<p>Call external APIs, databases, search engines, or calculators. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Tool Use → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Enterprise assistants, automation</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Models become more capable when connected to tools.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Tool Use solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>6. Planning</h2>
+
+<h3>Executive Summary</h3>
+<p>Create a task plan before execution. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Planning → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Project automation, agents</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Useful for long-horizon objectives.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Planning solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>7. Multi-Agent</h2>
+
+<h3>Executive Summary</h3>
+<p>Coordinate multiple specialized agents. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Multi-Agent → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Research teams, software delivery</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Specialization scales better than one giant agent.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Multi-Agent solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>8. Memory Management</h2>
+
+<h3>Executive Summary</h3>
+<p>Persist and retrieve relevant context. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Memory Management → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Personal assistants, long conversations</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Memory enables continuity.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Memory Management solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>9. Learning & Adaptation</h2>
+
+<h3>Executive Summary</h3>
+<p>Improve behavior using feedback loops. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Learning & Adaptation → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Recommendations, autonomous systems</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Feedback drives improvement.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Learning & Adaptation solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>10. Model Context Protocol (MCP)</h2>
+
+<h3>Executive Summary</h3>
+<p>Standard interface between models, tools, and resources. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Model Context Protocol (MCP) → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Enterprise integrations</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Standardization reduces integration effort.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Model Context Protocol (MCP) solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>11. Goal Setting & Monitoring</h2>
+
+<h3>Executive Summary</h3>
+<p>Track objectives and progress continuously. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Goal Setting & Monitoring → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Autonomous workflows</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Measure outcomes, not activity.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Goal Setting & Monitoring solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>12. Exception Handling & Recovery</h2>
+
+<h3>Executive Summary</h3>
+<p>Detect failures and recover gracefully. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Exception Handling & Recovery → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Production systems</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Expect failures and design recovery paths.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Exception Handling & Recovery solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>13. Human-in-the-Loop</h2>
+
+<h3>Executive Summary</h3>
+<p>Insert human approval or review. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Human-in-the-Loop → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Compliance, finance, healthcare</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Human oversight reduces risk.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Human-in-the-Loop solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>14. Knowledge Retrieval (RAG)</h2>
+
+<h3>Executive Summary</h3>
+<p>Retrieve facts before generating answers. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Knowledge Retrieval (RAG) → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Enterprise search, QA</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Ground responses in external knowledge.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Knowledge Retrieval (RAG) solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>15. Inter-Agent Communication (A2A)</h2>
+
+<h3>Executive Summary</h3>
+<p>Enable agents to exchange information. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Inter-Agent Communication (A2A) → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Distributed agent systems</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Collaboration requires communication.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Inter-Agent Communication (A2A) solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>16. Resource-Aware Optimization</h2>
+
+<h3>Executive Summary</h3>
+<p>Optimize latency, cost, and compute. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Resource-Aware Optimization → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Large-scale AI platforms</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Efficiency matters in production.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Resource-Aware Optimization solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>17. Reasoning Techniques</h2>
+
+<h3>Executive Summary</h3>
+<p>Use structured reasoning approaches. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Reasoning Techniques → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Problem solving, diagnosis</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Reasoning quality impacts outcomes.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Reasoning Techniques solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>18. Guardrails & Safety</h2>
+
+<h3>Executive Summary</h3>
+<p>Apply policy, security, and safety controls. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Guardrails & Safety → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Enterprise AI</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Safety must be designed in.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Guardrails & Safety solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>19. Evaluation & Monitoring</h2>
+
+<h3>Executive Summary</h3>
+<p>Measure quality and reliability continuously. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Evaluation & Monitoring → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>AI operations</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>What gets measured gets improved.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Evaluation & Monitoring solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>20. Prioritization</h2>
+
+<h3>Executive Summary</h3>
+<p>Rank actions and focus on highest value. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Prioritization → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Task orchestration</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Not all tasks are equally important.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Prioritization solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+
+<div class='pattern'>
+<h2>21. Exploration & Discovery</h2>
+
+<h3>Executive Summary</h3>
+<p>Search broadly before committing. This pattern is a foundational building block for agentic systems and is commonly combined with other patterns such as Planning, Tool Use, Memory, and Evaluation.</p>
+
+<h3>Visual Summary</h3>
+<pre>Exploration & Discovery → Decision / Processing → Result</pre>
+
+<h3>Problem Solved</h3>
+<p>Provides a reusable solution to a recurring challenge encountered when building autonomous or semi-autonomous AI systems.</p>
+
+<h3>Practical Applications</h3>
+<ul>
+<li>Research, innovation</li>
+<li>Enterprise workflow automation</li>
+<li>AI assistants and copilots</li>
+<li>Operational decision support</li>
+</ul>
+
+<h3>Banking & Enterprise Example</h3>
+<p>Can be applied to customer servicing, operations, compliance, risk management, reporting, software engineering, and knowledge management workflows.</p>
+
+<h3>Advantages</h3>
+<ul>
+<li>Improves reliability</li>
+<li>Improves scalability</li>
+<li>Supports modular architectures</li>
+<li>Encourages observability and governance</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+<li>Additional orchestration complexity</li>
+<li>Requires monitoring and governance</li>
+<li>May increase latency or operational cost</li>
+</ul>
+
+<h3>When To Use</h3>
+<p>Use when building production-grade agentic systems where control, scalability, and maintainability matter.</p>
+
+<h3>When Not To Use</h3>
+<p>Avoid unnecessary complexity when a simple prompt or deterministic workflow is sufficient.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+<li>Exploration finds better opportunities.</li>
+<li>Combine with complementary patterns for maximum effectiveness.</li>
+<li>Production systems usually use several patterns simultaneously.</li>
+</ul>
+
+<h3>Related Patterns</h3>
+<p>Planning, Tool Use, Evaluation & Monitoring, Memory Management, Guardrails.</p>
+
+<h3>Interview Questions</h3>
+<ol>
+<li>What problem does Exploration & Discovery solve?</li>
+<li>How would you implement it in a production AI platform?</li>
+<li>What are its tradeoffs?</li>
+<li>How would you monitor and evaluate it?</li>
+</ol>
+</div>
+</body></html>
